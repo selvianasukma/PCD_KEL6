@@ -73,30 +73,30 @@ st.markdown("""
         font-weight: 600;
     }
 
- /* 7. Kotak Upload File Lebar Penuh */
+    /* 7. Kotak Upload File Lebar Penuh */
     [data-testid="stFileUploader"] {
         width: 100% !important;
         max-width: 100% !important;
-        margin-bottom: 10px !important;
+        margin-bottom: 12px !important;
     }
     [data-testid="stFileUploader"] section {
-        padding: 6px 14px !important;
-        min-height: 52px !important;
+        padding: 12px 18px !important;
+        min-height: 64px !important;
         border: 2px dashed #7dd3fc !important;
-        border-radius: 8px !important;
+        border-radius: 10px !important;
         background-color: #f8fafc !important;
     }
     [data-testid="stFileUploader"] section button {
         background-color: #38bdf8 !important;
         border-radius: 6px !important;
         border: 1px solid #0ea5e9 !important;
-        padding: 4px 14px !important;
+        padding: 6px 18px !important;
         box-shadow: 0 2px 6px rgba(56, 189, 248, 0.3) !important;
     }
     [data-testid="stFileUploader"] section button * {
         color: #1e293b !important;
         font-weight: 700 !important;
-        font-size: 0.85rem !important;
+        font-size: 0.9rem !important;
     }
 
     /* 8. Sembunyikan Tombol '+' Kecil Tambahan */
@@ -224,31 +224,31 @@ if menu == "📤 Unggah & Prediksi":
         image_data = None
         source_name = "Kamera"
 
-        # Bagi 2 Kolom dari Atas agar Hasil Sejajar dengan Kotak Masukan
-        col_kiri, col_kanan = st.columns([1, 1.6], gap="large")
+        # 1. Taruh di LUAR kolom agar kotak Upload / Kamera tampil lebar penuh
+        if input_source == "📁 Unggah Gambar dari Galeri / Berkas":
+            uploaded_file = st.file_uploader(
+                "Pilih citra sayuran (.jpg, .jpeg, .png)", 
+                type=["jpg", "jpeg", "png"]
+            )
+            if uploaded_file is not None:
+                image_data = uploaded_file
+                source_name = uploaded_file.name
+        else:
+            camera_file = st.camera_input("Arahkan kamera ke sayuran")
+            if camera_file is not None:
+                image_data = camera_file
+                source_name = "Foto_Kamera_Langsung.png"
 
-        with col_kiri:
-            if input_source == "📁 Unggah Gambar dari Galeri / Berkas":
-                uploaded_file = st.file_uploader(
-                    "Pilih citra sayuran (.jpg, .jpeg, .png)", 
-                    type=["jpg", "jpeg", "png"]
-                )
-                if uploaded_file is not None:
-                    image_data = uploaded_file
-                    source_name = uploaded_file.name
-            else:
-                camera_file = st.camera_input("Arahkan kamera ke sayuran")
-                if camera_file is not None:
-                    image_data = camera_file
-                    source_name = "Foto_Kamera_Langsung.png"
+        # 2. Baru bagi 2 kolom setelah gambar diunggah / difoto
+        if image_data is not None:
+            col_kiri, col_kanan = st.columns([1, 1.6], gap="large")
 
-            if image_data is not None:
+            with col_kiri:
                 img_display = Image.open(image_data).convert("RGB")
                 st.image(img_display, caption="Pratinjau Citra", width=280)
                 run_btn = st.button("🔍 JALANKAN PREDIKSI", use_container_width=False)
 
-        with col_kanan:
-            if image_data is not None:
+            with col_kanan:
                 img_resized = img_display.resize((150, 150), Image.Resampling.BILINEAR)
                 img_array = np.array(img_resized, dtype=np.float32)
 
