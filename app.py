@@ -73,11 +73,11 @@ st.markdown("""
         font-weight: 600;
     }
 
-   /* 7. Kotak Upload File */
+ /* 7. Kotak Upload File Lebar Penuh */
     [data-testid="stFileUploader"] {
         width: 100% !important;
-        max-width: 380px !important; /* <-- Ubah angka ini, misal jadi 500px atau hapus baris ini agar full satu kolom */
-        margin-bottom: 6px !important;
+        max-width: 100% !important;
+        margin-bottom: 10px !important;
     }
     [data-testid="stFileUploader"] section {
         padding: 6px 14px !important;
