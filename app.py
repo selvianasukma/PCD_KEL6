@@ -73,10 +73,10 @@ st.markdown("""
         font-weight: 600;
     }
 
-    /* 7. Kotak Upload File Dibuat Ramping */
+   /* 7. Kotak Upload File */
     [data-testid="stFileUploader"] {
         width: 100% !important;
-        max-width: 380px !important;
+        max-width: 380px !important; /* <-- Ubah angka ini, misal jadi 500px atau hapus baris ini agar full satu kolom */
         margin-bottom: 6px !important;
     }
     [data-testid="stFileUploader"] section {
