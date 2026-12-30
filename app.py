@@ -273,7 +273,7 @@ if menu == "📤 Unggah & Prediksi":
                         st.markdown("<h4 style='margin-top: 0px; margin-bottom: 8px;'>📊 Hasil Klasifikasi</h4>", unsafe_allow_html=True)
 
                         if confidence < 60.0:
-                            st.warning(f"⚠️ **Tingkat Keyakinan Rendah ({confidence:.2f}%)**\n\nCitra tidak dapat dikenali secara pasti. Pastikan sayuran berada di tengah dan pencahayaan jelas.")
+                            st.warning(f"⚠️ **Kemungkinan {detail['nama']} (Keyakinan Rendah: {confidence:.2f}%)**\n\nCitra kurang jelas atau pencahayaan belum optimal. Coba foto ulang sayuran dengan fokus tajam dan latar yang bersih.")
                         else:
                             st.markdown(f"""
                                 <div style="
@@ -287,7 +287,7 @@ if menu == "📤 Unggah & Prediksi":
                                     align-items: center;
                                 ">
                                     <div>
-                                        <span style="font-size: 0.72rem; font-weight: 700; color: #0369a1; text-transform: uppercase;">Jenis Sayuran Terdeteksi:</span>
+                                        <span style="font-size: 0.72rem; font-weight: 700; color: #0369a1; text-transform: uppercase;">Kemungkinan Jenis Sayuran:</span>
                                         <div style="font-size: 1.3rem; font-weight: 800; color: #1e293b;">{detail['nama']}</div>
                                     </div>
                                     <span style="
@@ -322,6 +322,12 @@ if menu == "📤 Unggah & Prediksi":
                                 <div style="background: #f1f5f9; border-left: 3px solid #38bdf8; padding: 6px 10px; border-radius: 4px; margin-top: 6px; font-size: 0.8rem;">
                                     <strong style="color: #1e293b;">❄️ Tips Penyimpanan:</strong>
                                     <span style="color: #475569;">{detail['penyimpanan']}</span>
+                                </div>
+                            """, unsafe_allow_html=True)
+
+                            st.markdown("""
+                                <div style="color: #64748b; font-size: 0.76rem; margin-top: 6px;">
+                                    Catatan: Klasifikasi terbatas pada 3 kelas latih (Wortel, Mentimun, Tomat); hasil di luar cakupan ini bersifat perkiraan terdekat.
                                 </div>
                             """, unsafe_allow_html=True)
 
